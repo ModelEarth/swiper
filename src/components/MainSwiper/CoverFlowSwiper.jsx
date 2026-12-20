@@ -3,6 +3,7 @@ import MiniCoverflowSwiperFeed from "../MySwiper/MiniCoverflowSwiperFeed";
 import CoverFlowSwiperFeed from "../MySwiper/CoverFlowSwiperFeed";
 import nasaFeed from "../../assets/nasa/NasaFeed.json";
 import styles from "../MySwiper/MySwiper.module.css";
+import { useParentSlides, slidesKey } from "../../utils/useParentSlides";
 
 export default function CoverFlowSwiper() {
   const [isMobile, setIsMobile] = useState(window.innerWidth < 800);
@@ -10,6 +11,7 @@ export default function CoverFlowSwiper() {
   // load static nasa.json directly
   const [images, setImages] = useState(nasaFeed);
   const [isDarkMode, setIsDarkMode] = useState(false);
+  useParentSlides("feedmain", setImages);
 
   useEffect(() => {
     const checkDarkMode = () => setIsDarkMode(window.parent.document.body.classList.contains("dark"));
@@ -49,9 +51,9 @@ export default function CoverFlowSwiper() {
   return (
     <div className={`${isDarkMode ? styles.dark : ''}`}>
       {isMobile ? (
-        <MiniCoverflowSwiperFeed images={images} />
+        <MiniCoverflowSwiperFeed key={slidesKey(images)} images={images} />
       ) : (
-        <CoverFlowSwiperFeed images={images} />
+        <CoverFlowSwiperFeed key={slidesKey(images)} images={images} />
       )}
     </div>
   );

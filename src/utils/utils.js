@@ -15,6 +15,7 @@ export const handleIframeInteraction = () => {
 export const allowedOrigins = [
   "https://model.earth",
   "https://raydendarkus.github.io",
+  "https://hponukumati.github.io",
   "http://localhost:8887",
   "http://localhost:5173",
 ];
